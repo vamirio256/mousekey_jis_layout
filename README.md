@@ -36,7 +36,14 @@ kanata_windows_tty_winIOv2_x64.exe --cfg kanata\hhkb_jis.kbd
 
 ## Speed
 
-Edit `tick` and `dist` in `kanata/hhkb_jis.kbd`: the pointer moves `dist` pixels every `tick` milliseconds. The OS applies its own pointer acceleration on top, so tune by feel.
+The pointer starts slow and speeds up the longer a direction is held, so a short tap makes a small correction and a long hold crosses the screen. Edit these in `kanata/hhkb_jis.kbd`:
+
+- `tick`: milliseconds between steps
+- `slow`: pixels per step when the key is first pressed
+- `fast`: pixels per step at full speed
+- `ramp`: milliseconds of holding to go from `slow` to `fast`
+
+The defaults (`tick 8`, `ramp 300`, `slow 1`, `fast 24`) were tuned on a desktop set up for a 1600 DPI mouse: GNOME mouse speed at the middle and mouse acceleration off. The OS mouse speed and acceleration settings apply to the mouse keys too, so with different settings tune by feel. Restart kanata after editing: `systemctl --user restart kanata`.
 
 ## Legacy
 

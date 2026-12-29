@@ -7,9 +7,12 @@
 )
 
 (defvar
-  ;; one step of `dist` pixels every `tick` ms; the OS adds its own pointer acceleration on top
-  tick 4
-  dist 4
+  ;; the pointer steps every `tick` ms; a step grows from `slow` to `fast` pixels over `ramp` ms of holding.
+  ;; A short tap stays near `slow` for small corrections; the OS adds its own pointer acceleration on top
+  tick 8
+  ramp 300
+  slow 1
+  fast 24
 )
 
 (defsrc
@@ -35,8 +38,8 @@
   ;; CapsLock itself is never sent by its own key; both Shifts together send it instead
   lcp (fork lsft caps (rsft))
   rcp (fork rsft caps (lsft))
-  mu (movemouse-up $tick $dist)
-  md (movemouse-down $tick $dist)
-  ml (movemouse-left $tick $dist)
-  mr (movemouse-right $tick $dist)
+  mu (movemouse-accel-up $tick $ramp $slow $fast)
+  md (movemouse-accel-down $tick $ramp $slow $fast)
+  ml (movemouse-accel-left $tick $ramp $slow $fast)
+  mr (movemouse-accel-right $tick $ramp $slow $fast)
 )
