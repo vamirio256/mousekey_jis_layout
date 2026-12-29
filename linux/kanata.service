@@ -1,0 +1,10 @@
+[Unit]
+Description=kanata mouse keys for HHKB JIS
+
+[Service]
+ExecStart=%h/.local/bin/kanata --cfg %h/.config/kanata/hhkb_jis.kbd
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=default.target

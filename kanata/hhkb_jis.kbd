@@ -1,0 +1,42 @@
+;; Hold CapsLock for mouse keys on the HHKB Hybrid JIS. Shared by Linux and Windows.
+
+(defcfg
+  process-unmapped-keys no
+  ;; USB name; over Bluetooth the keyboard reports a different name, see README
+  linux-dev-names-include ("PFU Limited HHKB-Hybrid")
+)
+
+(defvar
+  ;; one step of `dist` pixels every `tick` ms; the OS adds its own pointer acceleration on top
+  tick 4
+  dist 4
+)
+
+(defsrc
+  caps q    w    e    a    s    d
+  lsft ro   rsft
+  up   left down rght
+)
+
+(deflayer base
+  @mse _    _    _    _    _    _
+  @lcp _    @rcp
+  _    _    _    _
+)
+
+(deflayer mouse
+  _    mlft @mu  mrgt @ml  @md  @mr
+  _    mlft mrgt
+  @mu  @ml  @md  @mr
+)
+
+(defalias
+  mse (layer-while-held mouse)
+  ;; CapsLock itself is never sent by its own key; both Shifts together send it instead
+  lcp (fork lsft caps (rsft))
+  rcp (fork rsft caps (lsft))
+  mu (movemouse-up $tick $dist)
+  md (movemouse-down $tick $dist)
+  ml (movemouse-left $tick $dist)
+  mr (movemouse-right $tick $dist)
+)
